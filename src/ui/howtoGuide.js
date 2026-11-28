@@ -471,6 +471,7 @@
   }
   function positionCoachmark(){
     if(!tipNode)return;
+    if(tipNode.dataset.inline==="true")return;
     if(!inViewport(tipTarget)){dismissTip();return;}
     const targetRect=tipTarget&&tipTarget.getBoundingClientRect();
     const margin=12,topSafe=Math.max(8,Number((global.visualViewport&&global.visualViewport.offsetTop)||0)+8);
@@ -496,9 +497,14 @@
     tipNode.className="copa-coachmark";
     tipNode.setAttribute("role","status");
     tipNode.innerHTML=`<button type="button" class="copa-coachmark-x" aria-label="${esc(c.close)}">×</button><span>${esc(tip[0])}</span><p>${esc(tip[1])}</p><button type="button" class="copa-coachmark-ok">${esc(c.gotIt)}</button>`;
-    document.body.appendChild(tipNode);
+    const nativeInline=document.documentElement.matches('[data-copa-platform="android"]');
+    if(nativeInline){
+      const host=target.closest("#rollbtns")||target;
+      host.insertAdjacentElement("afterend",tipNode);
+      tipNode.dataset.inline="true";
+    }else document.body.appendChild(tipNode);
     if(!tipResizeBound){global.addEventListener("resize",positionCoachmark,{passive:true});global.addEventListener("scroll",positionCoachmark,{passive:true,capture:true});global.visualViewport?.addEventListener("resize",positionCoachmark,{passive:true});tipResizeBound=true;}
-    global.requestAnimationFrame(positionCoachmark);
+    if(!nativeInline)global.requestAnimationFrame(positionCoachmark);
     tipNode.querySelector(".copa-coachmark-x")?.addEventListener("click",()=>dismissTip(false));
     tipNode.querySelector(".copa-coachmark-ok")?.addEventListener("click",()=>dismissTip(true));
   }

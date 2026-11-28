@@ -113,7 +113,7 @@ test("market stays capped at three offers and keeps stamp art transparent",async
   expect(result.opaqueStampSurfaces).toBe(0);
 });
 
-test("all market cards keep their original fullbox art and receive a contextual motion layer",async({page})=>{
+test("all market cards keep their original fullbox art while web motion stays quiet",async({page})=>{
   await openHub(page);
   const keys=[
     "taraftar","genc","ch_momentum","kontra","buyuk_mac","yildiz","otobus","kaleci_kalesi","mac_sozu","anadolu","altyapi_plani",
@@ -136,7 +136,7 @@ test("all market cards keep their original fullbox art and receive a contextual 
         key:card.querySelector<HTMLElement>("[data-card-stamp]")?.dataset.cardStamp||"",
         asset:!!card.querySelector<HTMLImageElement>(".card-stamp-image"),
         motion:card.querySelectorAll(".card-motion").length,
-        animated:[...card.querySelectorAll<HTMLElement>(".card-motion")].every(el=>getComputedStyle(el).animationName!=="none"),
+        quiet:[...card.querySelectorAll<HTMLElement>(".card-motion")].every(el=>getComputedStyle(el).display==="none"||getComputedStyle(el).animationName==="none"),
         transparent:[...card.querySelectorAll<HTMLElement>(".card-stamp,.card-stamp-ink")].every(el=>getComputedStyle(el).backgroundColor==="rgba(0, 0, 0, 0)"),
         overflow:card.scrollWidth-card.clientWidth,
         modeSingleLine:(()=>{
@@ -155,7 +155,8 @@ test("all market cards keep their original fullbox art and receive a contextual 
   await page.waitForFunction(()=>[...document.querySelectorAll<HTMLImageElement>("#shopcards .card-stamp-image")].every(image=>image.complete&&image.naturalWidth>0));
   expect(result).toHaveLength(keys.length);
   expect(result.map((card:any)=>card.key)).toEqual(keys);
-  expect(result.every((card:any)=>card.asset&&card.motion>0&&card.animated&&card.transparent&&card.overflow<=1&&card.modeSingleLine&&card.vertical)).toBe(true);
+  const failures=result.filter((card:any)=>!(card.asset&&card.motion>0&&card.quiet&&card.transparent&&card.overflow<=1&&card.modeSingleLine&&card.vertical));
+  expect(failures,JSON.stringify(failures)).toEqual([]);
 });
 
 test("Kurban Belli injury cost reads as one natural text flow in a narrow card",async({page})=>{
