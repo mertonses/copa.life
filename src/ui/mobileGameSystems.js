@@ -344,14 +344,14 @@
     route.replaceChildren(content);
     if(typeof closeModal==="function")closeModal();
     const eyebrow=content.querySelector("header>span"),title=content.querySelector("h3"),apply=content.querySelector(".bact .btn");
-    if(eyebrow)eyebrow.textContent=tr()?"ANTRENMAN":"TRAINING";
+    if(eyebrow)eyebrow.textContent=tr()?"Antrenman":"Training";
     if(title)title.textContent=tr()?"Antrenman Merkezi":"Training Centre";
     const opponentName=(document.getElementById("oppNm")||{}).textContent||snapshot.opponent&&snapshot.opponent.name||"—";
     const opponentPower=(document.getElementById("oppPw")||{}).textContent||"—";
     const scoutTitle=tr()?"Rakibi incele":"Inspect opponent";
     const analysis=document.createElement("section");
     analysis.className="mobile-opponent-analysis";
-    analysis.innerHTML=`<div class="mobile-opponent-copy"><small>${tr()?"SIRADAKİ RAKİP":"NEXT OPPONENT"}</small><b>${escapeHtml(opponentName)}</b><span>${tr()?"GÜÇ":"POWER"} ${escapeHtml(opponentPower)}</span></div><button type="button" class="mobile-training-scout" aria-label="${scoutTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/><path class="scout-scan" d="M6.5 10h7"/></svg><span>${scoutTitle}</span><i aria-hidden="true">→</i></button>`;
+    analysis.innerHTML=`<div class="mobile-opponent-copy"><small>${tr()?"Sıradaki rakip":"Next opponent"}</small><b>${escapeHtml(opponentName)}</b><span>${tr()?"Güç":"Power"} ${escapeHtml(opponentPower)}</span></div><button type="button" class="mobile-training-scout" aria-label="${scoutTitle}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5 5"/><path class="scout-scan" d="M6.5 10h7"/></svg><span>${scoutTitle}</span><i aria-hidden="true">→</i></button>`;
     const scout=analysis.querySelector(".mobile-training-scout");
     scout.addEventListener("click",event=>{
       event.preventDefault();
@@ -362,7 +362,7 @@
     if(header)header.insertAdjacentElement("afterend",analysis);else content.prepend(analysis);
     content.onclick=event=>{if(event.target.closest("[data-prep-level]"))root.requestAnimationFrame(updateTrainingBadge);};
     if(apply){
-      apply.textContent=tr()?"PLANI UYGULA VE DÖN":"APPLY PLAN & RETURN";
+      apply.textContent=tr()?"Planı uygula ve dön":"Apply plan and return";
       apply.onclick=()=>{
         activateRoute("match");
         if(typeof renderHub==="function")renderHub();
