@@ -588,6 +588,11 @@ var COPA_LOCALE_UI={
  de:{label:"SPRACHE",a11y:"BARRIEREFREIHEIT",sound:"SOUND UND MUSIK",guide:"COPA-GUIDE",anim:"ANIMATIONEN REDUZIEREN",audio:"SOUND",music:"MUSIK",advanced:"ERWEITERTE EINSTELLUNGEN",country:"LAND AUSWÄHLEN",title:"Copa Life — Roguelite-Fußball-Kaderverwaltung",contact:"KONTAKT",settings:"Einstellungen",reduceMotion:"Animationen reduzieren",soundEffects:"Soundeffekte",heroTitle:"Würfle. Baue deinen Kader.<br><span class=\"v7-tagline-accent\">Fordere das Schicksal heraus.</span>",heroDesc:"Schreibe mit jeder Entscheidung eine neue Fußballgeschichte.",newLabel:"NEU",contactPrompt:"Frage, Idee oder Fehler? · ",activeEffects:"AKTIVE EFFEKTE",noEvents:"Noch keine Ereignisse"},
  it:{label:"LINGUA",a11y:"ACCESSIBILITÀ",sound:"AUDIO E MUSICA",guide:"GUIDA COPA",anim:"RIDUCI ANIMAZIONI",audio:"AUDIO",music:"MUSICA",advanced:"IMPOSTAZIONI AVANZATE",country:"SCEGLI IL PAESE",title:"Copa Life — Gestione rosa calcio roguelite",contact:"CONTATTI",settings:"Impostazioni",reduceMotion:"Riduci animazioni",soundEffects:"Effetti sonori",heroTitle:"Lancia il dado. Crea la rosa.<br><span class=\"v7-tagline-accent\">Sfida il destino.</span>",heroDesc:"Scrivi una nuova storia di calcio con ogni scelta.",newLabel:"NUOVO",contactPrompt:"Domanda, idea o errore? · ",activeEffects:"EFFETTI ATTIVI",noEvents:"Nessun evento"}
 };
+Object.assign(COPA_LOCALE_UI.tr,{country:"Ülkeni seç"});
+Object.assign(COPA_LOCALE_UI.en,{country:"Pick your country"});
+Object.assign(COPA_LOCALE_UI.es,{country:"Elige tu país"});
+Object.assign(COPA_LOCALE_UI.de,{country:"Land auswählen"});
+Object.assign(COPA_LOCALE_UI.it,{country:"Scegli il paese"});
 Object.values(COPA_LOCALE_UI).forEach(function(locale){locale.title=_copaLifeBrand(locale.title);});
 
 var COPA_LOCALE_BUTTONS=[

@@ -868,9 +868,9 @@ html[data-copa-platform="web"] .mode-gate-wordmark{
 }
 html[data-copa-platform="web"] .mode-gate-brand p{
   color:var(--web-craft-muted);
-  font-size:10px;
-  font-weight:500;
-  letter-spacing:.04em;
+  font-size:12px;
+  font-weight:400;
+  letter-spacing:0;
 }
 html[data-copa-platform="web"] .mode-settings-button{
   width:40px;
@@ -943,16 +943,12 @@ html[data-copa-platform="web"] .mode-card::before{
 html[data-copa-platform="web"] .mode-card-classic::before{
   left:44%;
   background:
-    linear-gradient(90deg,var(--web-craft-panel) 0%,rgba(23,36,45,.8) 18%,rgba(23,36,45,.12) 62%,rgba(23,36,45,.42) 100%),
-    url("../../assets/screenshots/android/draft-current.png") 54% 18%/cover no-repeat;
-  opacity:.82;
+    linear-gradient(90deg,var(--web-craft-panel) 0%,rgba(23,36,45,.72) 18%,rgba(23,36,45,.05) 68%,rgba(23,36,45,.25) 100%),
+    url("../../assets/screenshots/android/draft-current.png") 54% 28%/cover no-repeat;
+  opacity:.92;
 }
 html[data-copa-platform="web"] .mode-card-arena::before{
-  background:
-    linear-gradient(90deg,rgba(23,36,45,.98),rgba(23,36,45,.76)),
-    linear-gradient(rgba(214,162,31,.09) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(214,162,31,.09) 1px,transparent 1px);
-  background-size:auto,48px 48px,48px 48px;
+  background:linear-gradient(118deg,var(--web-craft-panel),color-mix(in srgb,var(--brand-gold) 5%,var(--web-craft-raised)));
 }
 html[data-copa-platform="web"] .mode-card-backdrop,
 html[data-copa-platform="web"] .mode-card-shade{display:none}
@@ -1109,16 +1105,7 @@ html[data-copa-platform="web"] .mode-gate-app-copy em{color:var(--web-craft-mute
 html[data-copa-platform="web"] .mode-gate-app-cta{justify-self:end}
 html[data-copa-platform="web"] .mode-gate-app-cta img{width:154px;max-width:none;transform:none!important;filter:none!important}
 html[data-copa-platform="web"] .mode-gate-note{
-  max-width:none;
-  margin:14px 0 0;
-  padding:0;
-  border:0;
-  border-radius:0;
-  background:none;
-  color:var(--text-secondary);
-  font-size:11px;
-  letter-spacing:0;
-  text-align:left;
+  display:none;
 }
 html[data-copa-platform="web"] .mode-gate-note span{width:5px;height:5px;box-shadow:none}
 
@@ -1128,7 +1115,7 @@ html[data-copa-platform="web"] .top{
   box-shadow:none;
 }
 html[data-copa-platform="web"] .top .logo .brandmark{font-weight:600;letter-spacing:-.02em}
-html[data-copa-platform="web"] .top .logo #logoSlogan{letter-spacing:0!important;opacity:.72!important}
+html[data-copa-platform="web"] .top .logo #logoSlogan{font:400 11px/1.35 Inter,system-ui,sans-serif!important;letter-spacing:0!important;opacity:.72!important}
 html[data-copa-platform="web"] .settingsbtn svg animateTransform{display:none}
 html[data-copa-platform="web"] .v7-landing-panel,
 html[data-copa-platform="web"] .copa-setup-container{
@@ -1197,9 +1184,14 @@ html[data-copa-platform="web"] .mstep .mt{font-weight:500;letter-spacing:0;text-
 html[data-copa-platform="web"] .copa-setup-heading{
   padding:20px 24px 12px;
   color:var(--web-craft-muted);
-  font-size:12px;
+  font:500 13px/1.4 Inter,system-ui,sans-serif;
   font-weight:500;
-  letter-spacing:.04em;
+  letter-spacing:0;
+  text-transform:none;
+}
+html[data-copa-platform="web"] #introSetup .v7-sec-lbl{
+  font:500 12px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:0;
   text-transform:none;
 }
 html[data-copa-platform="web"] .copa-setup-fields{gap:20px;padding:0 24px 24px}
@@ -1291,14 +1283,30 @@ html[data-copa-platform="web"] :is(.cardtile,.free-agent-card,.prep-drill):hover
 }
 html[data-copa-platform="web"] #hub[data-mobile-route="market"] #shopcards{
   align-items:start;
+  gap:16px!important;
 }
 html[data-copa-platform="web"] #hub[data-mobile-route="market"] #shopcards>.market-card{
   overflow:hidden!important;
+  aspect-ratio:.72!important;
   border-radius:14px!important;
 }
 html[data-copa-platform="web"] #hub[data-mobile-route="market"] :is(.market-card-art,.market-card-visual){
   filter:none!important;
   text-shadow:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-stamp-zone{top:15%!important;height:38%!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-impact{top:54%!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-title{top:65%!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-desc{top:74%!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-bottom{bottom:14px!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-stamp-zone .card-motion,
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-face::after{animation:none!important;opacity:.08!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #freeAgentRow .free-agent-card{
+  min-height:220px!important;
+  aspect-ratio:auto!important;
+  border-color:var(--web-craft-line)!important;
+  border-left:2px solid var(--web-craft-accent)!important;
+  background-image:none!important;
 }
 html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-drill{
   border-radius:12px!important;
@@ -1307,6 +1315,44 @@ html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-drill.is
   border-color:rgba(78,155,101,.5)!important;
   background:rgba(78,155,101,.08)!important;
   box-shadow:inset 3px 0 0 #4e9b65!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-modal{max-width:1120px!important;margin-inline:auto!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-recommended-action{
+  border-color:var(--web-craft-line)!important;
+  border-left:3px solid var(--status-success)!important;
+  background:var(--web-craft-raised)!important;
+  box-shadow:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-drill-icon{
+  width:32px!important;
+  height:32px!important;
+  border-color:var(--web-craft-line)!important;
+  border-radius:8px!important;
+  background:var(--web-craft-raised)!important;
+  color:var(--web-craft-muted)!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-modal>.bact{
+  display:flex!important;
+  justify-content:flex-end!important;
+  padding-top:16px!important;
+  border:0!important;
+  background:transparent!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] .prep-modal>.bact .btn{width:min(100%,280px)!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="training"] :is(header>span,.mobile-opponent-copy small,.prep-resource-main small,.prep-recommend-copy small,.prep-level,.prep-modal>.bact .btn){letter-spacing:0!important;text-transform:none!important}
+html[data-copa-platform="web"] .global-footer-bar{gap:8px;padding-block:16px;margin-top:24px}
+html[data-copa-platform="web"] .footer-links-row{gap:16px}
+html[data-copa-platform="web"] .footer-sep{display:none!important}
+html[data-copa-platform="web"] .footer-link{
+  min-height:auto;
+  padding:2px 0;
+  border:0;
+  border-radius:0;
+  font:400 11px/1.4 Inter,system-ui,sans-serif;
+  letter-spacing:0;
+  text-transform:none;
 }
 html[data-copa-platform="web"] .kasa-card.cash-premium,
 html[data-copa-platform="web"] .budget.cash-premium{
@@ -1339,6 +1385,16 @@ html[data-copa-platform="web"] #chairpick .chair-card.sel{
   html[data-copa-platform="web"] .mode-gate-app-cta{grid-column:2;justify-self:start}
   html[data-copa-platform="web"] .v7-hero-head{grid-template-columns:1fr;gap:24px;padding:28px}
   html[data-copa-platform="web"] .v7-tagline{max-width:18ch;font-size:clamp(38px,7vw,52px)}
+}
+
+@media(min-width:901px) and (min-height:850px){
+  html[data-copa-platform="web"] #introSetup:not(.hidden){
+    box-sizing:border-box;
+    display:grid;
+    min-height:calc(100dvh - 176px);
+    align-content:center;
+    padding-block:40px 64px;
+  }
 }
 
 @media(max-width:760px){

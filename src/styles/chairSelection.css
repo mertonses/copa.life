@@ -386,6 +386,13 @@
 @media(max-width:920px){html:not([data-copa-platform="android"]) #introSetup .copa-setup-fields{display:flex!important;flex-direction:column!important}html:not([data-copa-platform="android"]) #introSetup .copa-chair-subcol{order:-1}html:not([data-copa-platform="android"]) #introSetup .copa-roster-options{order:2}}
 
 /* Web craft pass: formation and country choices share one quiet control grammar. */
+html[data-copa-platform="web"] #introSetup .copa-setup-heading,
+html[data-copa-platform="web"] #introSetup .v7-sec-lbl{
+  font-family:Inter,system-ui,sans-serif!important;
+  font-weight:500!important;
+  letter-spacing:0!important;
+  text-transform:none!important;
+}
 html[data-copa-platform="web"] #introSetup .copa-formation-panel .formpick .fbtn,
 html[data-copa-platform="web"] #introSetup .copa-country-panel .countrypick button{
   border-width:1px!important;

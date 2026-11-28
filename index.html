@@ -275,7 +275,7 @@ html.copa-native-boot body> :not(#loader){visibility:hidden!important;pointer-ev
    </div>
    <div id="introSetup">
     <section class="copa-setup-container" id="copaSetupContainer" aria-labelledby="setupContainerTitle">
-      <div class="copa-setup-heading" id="setupContainerTitle">KADRO KURULUMU</div>
+      <div class="copa-setup-heading" id="setupContainerTitle">Kadro kurulumu</div>
       <div class="v7-setup-group v7-setup-twocol copa-setup-fields">
         <div class="copa-roster-options">
           <div class="copa-formation-panel">
@@ -526,7 +526,7 @@ window.CopaMobileShellReady=new Promise(resolve=>{
   const style=document.createElement("link"),script=document.createElement("script");
   let pending=2;const done=()=>{pending--;if(pending===0)resolve();};
   style.rel="stylesheet";
-  style.href=platform==="web"?"src/styles/webOnly.css?v=20261128-web-craft1":"src/styles/nativeOnly.css?v=20260821-setup-chair-first1";
+  style.href=platform==="web"?"src/styles/webOnly.css?v=20261128-web-craft2":"src/styles/nativeOnly.css?v=20260821-setup-chair-first1";
   style.onload=done;style.onerror=done;
   script.src="src/ui/mobileGameSystems.js?v=20260821-responsive-polish1";
   script.onload=done;script.onerror=done;
