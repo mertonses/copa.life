@@ -526,7 +526,7 @@ window.CopaMobileShellReady=new Promise(resolve=>{
   const style=document.createElement("link"),script=document.createElement("script");
   let pending=2;const done=()=>{pending--;if(pending===0)resolve();};
   style.rel="stylesheet";
-  style.href=platform==="web"?"src/styles/webOnly.css?v=20261128-web-craft2":"src/styles/nativeOnly.css?v=20260821-setup-chair-first1";
+  style.href=platform==="web"?"src/styles/webOnly.css?v=20261128-web-craft3":"src/styles/nativeOnly.css?v=20261128-android-craft1";
   style.onload=done;style.onerror=done;
   script.src="src/ui/mobileGameSystems.js?v=20260821-responsive-polish1";
   script.onload=done;script.onerror=done;
@@ -3590,7 +3590,7 @@ function _loadHowtoGuide(){
   if(_howtoGuidePromise)return _howtoGuidePromise;
   _howtoGuidePromise=new Promise((resolve,reject)=>{
     const script=document.createElement("script");
-    script.src="src/ui/howtoGuide.js?v=20260731-style-ready1";
+    script.src="src/ui/howtoGuide.js?v=20261128-inline-native1";
     script.async=true;
     script.onload=()=>window.CopaHowtoGuide?resolve(window.CopaHowtoGuide):reject(new Error("guide_api_missing"));
     script.onerror=reject;

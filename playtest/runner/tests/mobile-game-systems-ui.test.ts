@@ -706,7 +706,8 @@ test("preparation, mobile routes and locker-room talk are playable",async({page}
     color:getComputedStyle(tab).color,
     theme:document.documentElement.dataset.theme||"light",
   }));
-  expect(trainingTabStyle.color).toBe(trainingTabStyle.theme==="dark"?"rgb(125, 211, 252)":"rgb(39, 106, 139)");
+  // Active navigation uses the single Copa action accent on every platform.
+  expect(trainingTabStyle.color).toBe("rgb(242, 74, 40)");
   await expect(page.locator("#mobileTrainingRoute .prep-modal")).toBeVisible();
   await expect(page.locator("#mobileTrainingRoute h3")).toHaveText(/Antrenman Merkezi|Training Centre/);
   const trainingCopy=await page.locator("#mobileTrainingRoute .prep-modal").evaluate((modal:HTMLElement)=>{

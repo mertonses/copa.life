@@ -1441,3 +1441,47 @@ html[data-copa-platform="web"] #chairpick .chair-card.sel{
 @media(prefers-reduced-motion:reduce){
   html[data-copa-platform="web"] :is(button,a,[role="button"]){transition:none}
 }
+
+/* Final web craft pass: printed tactics cards, not animated collectibles. */
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] :is(.market-card-edge,.market-card-stamp-zone .card-motion){
+  display:none!important;
+  animation:none!important;
+}
+html[data-copa-platform="web"] #hub #shopcards .card-motion{
+  display:none!important;
+  animation:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-face::before,
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-face::after{
+  display:none!important;
+  content:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #shopcards>.market-card{
+  border:1px solid var(--web-craft-line-strong)!important;
+  border-top:2px solid var(--market-accent,var(--web-craft-accent))!important;
+  border-radius:9px!important;
+  background:var(--web-craft-deep)!important;
+  filter:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-face{
+  border:0!important;
+  border-radius:7px!important;
+  background:var(--web-craft-deep)!important;
+  box-shadow:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] .market-card-ink{
+  background:var(--web-craft-deep)!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #shopcards>.market-card:is(:hover,:focus-within){
+  transform:none!important;
+  filter:none!important;
+}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #freeAgentRow :is(.free-agent-edge,.free-agent-surface-glint){display:none!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #freeAgentRow .free-agent-face::before,
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #freeAgentRow .free-agent-face::after{display:none!important;content:none!important}
+html[data-copa-platform="web"] #hub[data-mobile-route="market"] #freeAgentRow .free-agent-face{
+  border-color:var(--web-craft-line-strong)!important;
+  border-radius:9px!important;
+  background:#0a1c2d!important;
+  box-shadow:none!important;
+}

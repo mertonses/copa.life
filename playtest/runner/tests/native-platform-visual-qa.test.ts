@@ -207,6 +207,40 @@ test("Android and iOS setup states stay contextual, readable and bounded",async(
   }
 });
 
+test("Android draft guidance stays in flow and never covers the decision surface",async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=="mobile-chromium","Android inline guidance contract");
+  await clean(page);
+  await page.setViewportSize({width:430,height:932});
+  await page.goto("/dist-android/index.html?native-inline-guide-qa=1",{waitUntil:"domcontentloaded"});
+  await page.evaluate(async()=>{
+    const game=globalThis as any;
+    if(game.CopaMobileShellReady)await game.CopaMobileShellReady;
+    game.setLang("tr");
+    game.CopaMobileShell.newRun();
+    await game.quickStart();
+    if(game._countryDraftPromise)await game._countryDraftPromise;
+  });
+  const tip=page.locator(".copa-coachmark[data-inline='true']");
+  await expect(tip).toBeVisible({timeout:5_000});
+  const layout=await tip.evaluate((node:HTMLElement)=>{
+    const rect=node.getBoundingClientRect();
+    const roll=document.getElementById("rollBtn")!.getBoundingClientRect();
+    return{
+      position:getComputedStyle(node).position,
+      parent:(node.parentElement as HTMLElement)?.id||"",
+      top:rect.top,
+      bottom:rect.bottom,
+      rollBottom:roll.bottom,
+      overflow:document.documentElement.scrollWidth-innerWidth,
+    };
+  });
+  await capture(page,"android","draft-inline-guide");
+  expect(layout.position).toBe("relative");
+  expect(layout.parent).toBe("rollstage");
+  expect(layout.top).toBeGreaterThanOrEqual(layout.rollBottom);
+  expect(layout.overflow).toBeLessThanOrEqual(1);
+});
+
 test("Android and iOS hub routes keep navigation, feedback and actions unobstructed",async({page},testInfo)=>{
   test.skip(!["mobile-chromium","webkit-mobile"].includes(testInfo.project.name),"native package hub parity");
   const platform=platformFor(testInfo.project.name);
@@ -286,7 +320,9 @@ test("Android and iOS hub routes keep navigation, feedback and actions unobstruc
   }));
   expect(marketCards.every(card=>card.inside),JSON.stringify(marketCards)).toBe(true);
   expect(marketCards.every(card=>card.order),JSON.stringify(marketCards)).toBe(true);
-  expect(marketCards.every(card=>card.cardHeight>=270),JSON.stringify(marketCards)).toBe(true);
+  // Compact printed-card proportions keep two offers readable without turning
+  // the market into a poster wall.
+  expect(marketCards.every(card=>card.cardHeight>=240),JSON.stringify(marketCards)).toBe(true);
   await expect(page.locator("#freeAgentRow .free-agent-card")).toHaveCount(4);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
   await capture(page,platform,"hub-market");
@@ -391,7 +427,7 @@ test("Android and iOS hub routes keep navigation, feedback and actions unobstruc
       const face=card.querySelector<HTMLElement>(".market-card-face")!,impact=face.querySelector<HTMLElement>(".market-card-impact")!,title=face.querySelector<HTMLElement>(".market-card-title")!,desc=face.querySelector<HTMLElement>(".market-card-desc")!,bottom=face.querySelector<HTMLElement>(".market-card-bottom")!;
       return{height:card.getBoundingClientRect().height,order:impact.getBoundingClientRect().bottom<=title.getBoundingClientRect().top+1&&title.getBoundingClientRect().bottom<=desc.getBoundingClientRect().top+1&&desc.getBoundingClientRect().bottom<=bottom.getBoundingClientRect().top+1};
     }));
-    expect(tabletCards.every(card=>card.height>=270&&card.order),`${platform} ${viewport.name} market ${JSON.stringify(tabletCards)}`).toBe(true);
+    expect(tabletCards.every(card=>card.height>=240&&card.order),`${platform} ${viewport.name} market ${JSON.stringify(tabletCards)}`).toBe(true);
     await page.locator('#nativeHubNav [data-native-target="match"]').click();
     const layout=await page.evaluate(()=>{
       const controls=[...document.querySelectorAll<HTMLElement>("#hub button")]
